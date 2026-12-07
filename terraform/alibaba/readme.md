@@ -339,6 +339,9 @@
     ╵
     ```
     - `4-region-me-east-1.tf`
+
+    **Some resources are not created and instances are not started**
+    - `5-region-eu-west-3.tf`
     </details>
 
  6. Download from GitHub is very slow (limited?) in China regions, at least in Guangzhou.

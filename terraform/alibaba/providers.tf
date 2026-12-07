@@ -178,6 +178,13 @@ provider "alicloud" {
   skip_region_validation = true
 }
 
+# Netherlands(Amsterdam)
+provider "alicloud" {
+  alias                  = "eu-west-3"
+  region                 = "eu-west-3"
+  skip_region_validation = true
+}
+
 # SAU (Riyadh - Partner Region)
 provider "alicloud" {
   alias  = "me-central-1"
