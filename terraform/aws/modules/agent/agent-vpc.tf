@@ -24,18 +24,9 @@ resource "aws_internet_gateway" "agent" {
   region = local.region
 }
 
-# AZ
-data "aws_availability_zones" "agent" {
-  count = local.create ? 1 : 0
-
-  state = "available"
-
-  region = local.region
-}
-
 # Subnets
 resource "aws_subnet" "agent" {
-  for_each = { for idx, az in local.az_list : idx => az }
+  for_each = { for idx, zone in local.zones_list : idx => zone }
 
   vpc_id            = aws_vpc.agent[0].id
   cidr_block        = cidrsubnet(var.cidr_block, local.subnet_newbits, each.key)

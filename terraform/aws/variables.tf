@@ -138,8 +138,14 @@ variable "cidr_block" {
   default     = "10.20.30.0/24"
 }
 
-variable "az_number" {
-  description = "Number of availability zones for subnets creation and instances launching."
+variable "zones_type" {
+  description = "The type of zones for subnets creation and instances launching."
+  type        = list(string)
+  default     = ["availability-zone", "local-zone"]
+}
+
+variable "zones_number" {
+  description = "Number of zones for subnets creation and instances launching."
   type        = number
   default     = 3
 }

@@ -25,12 +25,12 @@ locals {
   stop_time             = try(time_offset.stop[0].rfc3339, "")
   start_offset          = split(" ", var.start_offset)
   run_duration          = split(" ", var.run_duration)
-  az_names              = try(data.aws_availability_zones.agent[0].names, [])
-  az_list               = [for az in slice(local.az_names, 0, local.az_number) : az]
-  az_number             = local.az_available < var.az_number ? local.az_available : var.az_number
-  az_available          = length(local.az_names)
+  zones_names           = try(data.aws_availability_zones.agent[0].names, [])
+  zones_list            = [for zone in slice(local.zones_names, 0, local.zones_number) : zone]
+  zones_number          = local.zones_available < var.zones_number ? local.zones_available : var.zones_number
+  zones_available       = length(local.zones_names)
   subnet_newbits_max    = 28 - element(split("/", var.cidr_block), -1)
-  subnet_newbits        = local.az_number > local.subnet_newbits_max ? local.subnet_newbits_max : local.az_number - 1
+  subnet_newbits        = local.zones_number > local.subnet_newbits_max ? local.subnet_newbits_max : local.zones_number - 1
 }
 
 # Region
@@ -38,4 +38,18 @@ data "aws_region" "current" {
   count = local.create ? 1 : 0
 
   region = var.region
+}
+
+# Zones
+data "aws_availability_zones" "agent" {
+  count = local.create ? 1 : 0
+
+  state = "available"
+
+  filter {
+    name   = "zone-type"
+    values = var.zones_type
+  }
+
+  region = local.region
 }

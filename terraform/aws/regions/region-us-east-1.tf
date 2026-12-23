@@ -11,7 +11,8 @@ module "us-east-1" {
   agent_logs_retention        = var.agent_logs_retention
   default_tags                = var.default_tags
   cidr_block                  = var.cidr_block
-  az_number                   = var.az_number
+  zones_type                  = var.zones_type
+  zones_number                = var.zones_number
   open_ports                  = var.open_ports
   allow_ssh                   = var.allow_ssh
   public_keys                 = local.public_keys
